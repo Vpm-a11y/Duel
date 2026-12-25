@@ -41,6 +41,31 @@ nav button{flex:1;min-width:0;border:0;font-size:11px;padding:8px 0;color:var(--
 @keyframes ride{0%{transform:translateX(calc(100vw + 80px))}70%,100%{transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){.snow{display:none}#lights .b,#road:after{animation:none}#car{animation:none;left:8px}#dio{display:none}}
 svg.ch{width:100%;height:auto;display:block}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.chk{width:22px;height:22px;margin:0}
+/* спокійний вигляд */
+body{font-size:16px;line-height:1.4}
+.c{border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+h2{font-size:19px;margin:0 0 10px}h2::first-letter{text-transform:uppercase}
+b.n{display:block;font-size:40px;line-height:1.15;margin:2px 0}
+.sums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.sums div{background:var(--bg);border-radius:12px;padding:10px 12px;color:var(--mute);font-size:14px}
+.sums b{display:block;font-size:20px}
+.goal{margin:18px 0 10px;font-size:18px;font-weight:700}
+.goal .row{justify-content:space-between}.goal .row b{color:var(--acc);font-size:24px}
+.goal .bar{height:18px;border-radius:99px;margin:8px 0}.goal .bar i{border-radius:99px}
+.goal p{font-size:17px;font-weight:600;color:var(--ink)}
+#sbody label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+#sbody input{width:130px;margin:0;padding:7px 10px;font-size:15px;text-align:right}
+.cal{gap:5px}.cal p{font-size:12px}
+.cal button{border-color:transparent;background:var(--bg);min-height:50px;font-size:15px}
+.cal button.on{background:var(--acc)}
+.day-h{display:flex;justify-content:space-between;gap:10px;margin-top:18px;font-size:19px;font-weight:700}
+.it{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.it>span{flex:1;min-width:0}.it small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.it>b{font-size:17px;text-align:right;font-variant-numeric:tabular-nums}
+.it button{border:0;padding:6px 8px;color:var(--mute)}
+#deep p{font-size:15px;padding:3px 0}#deep .dot{width:12px;height:12px}
+svg.ch text{font-size:11px}
+nav button{border-radius:12px}nav button.on{background:color-mix(in srgb,var(--acc) 16%,transparent);font-weight:700}
 </style></head><body><main>
 <p id="msg">Завантаження…</p>
 <div id="add" hidden><div class="c"><div class="chips" style="grid-template-columns:1fr 1fr"><button data-s="-1">Витрата</button><button data-s="1">Дохід</button></div>
@@ -71,21 +96,25 @@ const per=x=>{const p=$('per').value;return p==='a'||(p==='m'?x.d.slice(0,7)===d
 const bar=p=>'<div class="bar"><i style="width:'+Math.max(0,Math.min(100,p||0))+'%"></i></div>';
 const who=u=>'<div class="row" data-u="'+esc(u.id)+'">'+ava(u)+'<div class="gr"><h2 style="margin:0">'+esc(u.label)+'</h2><p>'+R[level(inc(u.r))][1]+' '+R[level(inc(u.r))][2]+'</p></div></div>';
 const dm=d=>d.split('-').reverse().join('.');
-const entry=(u,x,i,del)=>'<div class="row" style="margin:6px 0"><div class="gr">'+esc(x.c)+'<p style="font-size:11px">'+esc(u.label)+' · '+dm(x.d)+(x.t?' '+x.t:'')+'</p></div><b class="'+(x.v<0?'neg':'pos')+'">'+x.v+'</b>'+(del&&u.id===me?'<button data-x="'+i+'" aria-label="Видалити">✕</button>':'')+'</div>';
+const sgn=v=>(v>0?'+':v<0?'−':'')+money(Math.abs(v));
+const sums=(i,o)=>'<div class="sums"><div>Дохід<b class="pos">'+money(i)+'</b></div><div>Витрати<b class="neg">'+money(o)+'</b></div></div>';
+const entry=(u,x,i,del)=>'<div class="it"><span>'+esc(x.c)+(x.t?'<small>'+x.t+'</small>':'')+'</span><b class="'+(x.v<0?'neg':'pos')+'">'+sgn(x.v)+'</b>'+(del&&u.id===me?'<button data-x="'+i+'" aria-label="Видалити">✕</button>':'')+'</div>';
 let open='';
 function records(u){let h='',last='';[...u.r.filter(per)].reverse().sort((a,b)=>b.d.localeCompare(a.d)).forEach(x=>{if(x.d!==last){last=x.d;h+='<p style="margin-top:10px"><strong>'+dm(x.d)+'</strong></p>'}h+=entry(u,x,0,false)});return h||'<p>Записів за цей період немає.</p>'}
 function home(){const us=users(),best=Math.max(...us.map(u=>sum(u.r.filter(per))));
 return us.map(u=>{const r=u.r.filter(per),o=exp(r),by={};r.filter(x=>x.v<0).forEach(x=>by[x.c]=(by[x.c]||0)-x.v);
 const t=inc(u.r),n=R[level(t)+1],mon=sum(u.r.filter(x=>x.d.slice(0,7)===day().slice(0,7)));
-return '<div class="c">'+who(u)+'<p>Залишок'+(us.length>1&&best>0&&sum(r)===best?' · 👑 лідер':'')+'</p><b class="n">'+money(sum(r))+'</b><p>Дохід <b class="pos">'+money(inc(r))+'</b> · Витрати <b class="neg">'+money(o)+'</b></p>'
-+Object.keys(by).sort((a,b)=>by[b]-by[a]).map(k=>'<p>'+esc(k)+': '+money(by[k])+'</p>'+bar(by[k]/o*100)).join('')
-+'<p>Ціль місяця: '+money(mon)+' / '+money(goalOf(u))+'</p>'+bar(mon/goalOf(u)*100)+field('goals/'+u.id,goalOf(u),'Змінити ціль, ₴')+'<p>'+(n?'До «'+n[2]+'» ще '+money(n[0]-t):'Максимальний ранг')+'</p>'
+return '<div class="c">'+who(u)+'<p>Залишок'+(us.length>1&&best>0&&sum(r)===best?' · 👑 лідер':'')+'</p><b class="n">'+money(sum(r))+'</b>'+sums(inc(r),o)
++'<div class="goal"><div class="row"><span>🎯 Ціль місяця</span><b>'+(goalOf(u)?Math.max(0,Math.round(mon/goalOf(u)*100)):0)+'%</b></div>'+bar(mon/goalOf(u)*100)+'<p>'+money(mon)+' з '+money(goalOf(u))+'</p></div>'+field('goals/'+u.id,goalOf(u),'Змінити ціль, ₴')+'<p>'+(n?'До «'+n[2]+'» ще '+money(n[0]-t):'Максимальний ранг')+'</p>'
 +'<button data-u="'+esc(u.id)+'" style="width:100%;margin-top:8px">'+(open===u.id?'Сховати записи ▴':'Записи по датах ▾')+'</button>'+(open===u.id?records(u):'')+'</div>'}).join('')+(us.length<2?'<p>Суперник з’явиться після свого першого запису.</p>':'')}
 function cal(){const y=month.getFullYear(),m=month.getMonth(),len=new Date(y,m+1,0).getDate(),skip=(new Date(y,m,1).getDay()+6)%7;
 let h='<div class="c"><div class="row"><button data-m="-1" aria-label="Попередній місяць">‹</button><h2 class="gr" style="text-align:center">'+month.toLocaleDateString('uk',{month:'long',year:'numeric'})+'</h2><button data-m="1" aria-label="Наступний місяць">›</button></div><div class="cal">'+['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].map(d=>'<p>'+d+'</p>').join('')+'<span></span>'.repeat(skip);
 for(let i=1;i<=len;i++){const d=iso(new Date(y,m,i)),r=mine.r.filter(x=>x.d===d),n=Math.round(sum(r));h+='<button data-d="'+d+'" class="'+(d===sel?'on':'')+'">'+i+(r.length?'<small class="'+(d===sel?'':n<0?'neg':'pos')+'">'+n+'</small>':'')+'</button>'}
-h+='</div></div><div class="c"><h2>'+sel.split('-').reverse().join('.')+'</h2>';
-users().forEach(u=>{h+='<p><strong>'+esc(u.label)+'</strong></p>';u.r.forEach((x,i)=>{if(x.d===sel)h+=entry(u,x,i,true)})});
+h+='</div></div><div class="c"><h2>'+new Date(sel+'T12:00').toLocaleDateString('uk',{weekday:'long',day:'numeric',month:'long'})+'</h2>';
+let any=false;
+users().forEach(u=>{const L=u.r.map((x,i)=>[x,i]).filter(([x])=>x.d===sel).sort(([a],[b])=>(b.v>0)-(a.v>0)||Math.abs(b.v)-Math.abs(a.v));if(!L.length)return;any=true;const r=L.map(p=>p[0]);
+h+='<div class="day-h"><span>'+esc(u.label)+'</span><span class="'+(sum(r)<0?'neg':'pos')+'">'+sgn(sum(r))+'</span></div>'+sums(inc(r),exp(r))+L.map(([x,i])=>entry(u,x,i,true)).join('')});
+if(!any)h+='<p>Цього дня записів немає.</p>';
 return h+'<button data-new="1" style="width:100%;margin-top:10px">Додати на цю дату</button></div>'}
 let G={},S={},pick='';
 const goalOf=u=>Number(G[u.id]??u.goal)||0,typing=i=>document.activeElement.tagName==='INPUT'&&$(i).contains(document.activeElement);
@@ -108,7 +137,12 @@ const now=new Date(),months=[5,4,3,2,1,0].map(i=>new Date(now.getFullYear(),now.
 const week=[1,2,3,4,5,6,0].map(w=>exp(r.filter(x=>new Date(x.d+'T12:00').getDay()===w)));
 const card=(h,b)=>'<div class="c"><h2>'+h+'</h2>'+b+'</div>';
 return '<div class="chips" style="grid-template-columns:1fr 1fr">'+us.map(x=>'<button data-who="'+esc(x.id)+'" class="'+(x.id===u.id?'on':'')+'">'+esc(x.label)+'</button>').join('')+'</div><p>Період як на «Головній»: '+$('per').selectedOptions[0].text+'</p>'
-+card('Цифри','<p>Дохід: <b class="pos">'+money(inc(r))+'</b></p><p>Витрати: <b class="neg">'+money(exp(r))+'</b></p><p>Записів: '+r.length+', днів із записами: '+n+'</p><p>Середні витрати за такий день: '+money(n?exp(r)/n:0)+'</p><p>Відкладається з доходу: '+(inc(r)?Math.round(sum(r)/inc(r)*100):0)+'%</p><p>Найбільша витрата: '+(big?esc(big.c)+' '+money(-big.v)+' ('+dm(big.d)+')':'немає')+'</p><p>Найкращий день: '+(best?dm(best)+', '+money(days[best]):'немає')+'</p>')
++card('Головне','<p>Залишок</p><b class="n">'+money(sum(r))+'</b>'+sums(inc(r),exp(r))+[
+['Відкладається з доходу',(inc(r)?Math.round(sum(r)/inc(r)*100):0)+'%'],
+['Середні витрати за день',money(n?exp(r)/n:0)],
+['Найбільша витрата',big?money(-big.v)+'<small>'+esc(big.c)+', '+dm(big.d)+'</small>':'немає'],
+['Найкращий день',best?money(days[best])+'<small>'+dm(best)+'</small>':'немає'],
+['Записів / днів',r.length+' / '+n]].map(([k,v])=>'<div class="it"><span>'+k+'</span><b>'+v+'</b></div>').join(''))
 +card('Куди йдуть гроші',donut(by))+card('Капітал за 30 днів',line(trend))
 +card('6 місяців: дохід і витрати',columns(months.map(d=>d.toLocaleDateString('uk',{month:'short'})),months.map(d=>inc(of(d))),months.map(d=>exp(of(d)))))
 +card('Витрати по днях тижня',columns(['Пн','Вт','Ср','Чт','Пт','Сб','Нд'],week))}

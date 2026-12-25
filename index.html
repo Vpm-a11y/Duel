@@ -40,8 +40,8 @@ nav button{flex:1;border:0;font-size:12px;padding:8px 0;color:var(--mute)}nav bu
 const $=i=>document.getElementById(i),iso=x=>x.toLocaleDateString('sv'),day=(n=0)=>{const x=new Date();x.setDate(x.getDate()-n);return iso(x)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),money=n=>Math.round(n).toLocaleString('uk')+' ₴';
 const R=[[0,'🤡','Ультра попуск'],[5000,'🐜','Попуск'],[15000,'🐣','Мікро попуск'],[30000,'🗿','Чєловєк'],[70000,'🧸','Моя бузя'],[150000,'🦄','Умнічка']];
-const C={'-1':['Їжа','Транспорт','Дім','Зв’язок','Розваги','Одяг','Здоров’я','Інше'],1:['Зарплата','Підробіток','Подарунок','Інший дохід']};
-let ref,me='',ready=false,all=[],mine={name:'',goal:20000,ava:'',r:[]},sign=-1,cat='Їжа',sel=day(),month=new Date(),queue=Promise.resolve(),timer;
+const C={'-1':['Пасатік (бензин)','Пасатік','Хондаділда (бензин)','Хондаділда','Вкусняшкі','Їда','Транспорт','Связь','Здаловля','Длугоє..','Підарунки'],1:['Зарплата','Підробіток','Подарунок','Інший дохід']};
+let ref,me='',ready=false,all=[],mine={name:'',goal:20000,ava:'',r:[]},sign=-1,cat='Пасатік (бензин)',sel=day(),month=new Date(),queue=Promise.resolve(),timer;
 const clean=d=>({name:d.name&&d.name!=='Гравець'?String(d.name):'',goal:Number(d.goal)||0,ava:/^data:image\/jpeg;base64,[\w+\/=]+$/.test(d.ava)?d.ava:'',r:Array.isArray(d.r)?d.r.map(x=>({d:String(x.d),c:String(x.c),v:Number(x.v)||0})):[]});
 const sum=a=>a.reduce((s,x)=>s+x.v,0),inc=a=>sum(a.filter(x=>x.v>0)),exp=a=>-sum(a.filter(x=>x.v<0));
 const level=n=>R.filter(k=>n>=k[0]).length-1;

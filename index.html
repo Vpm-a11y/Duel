@@ -41,14 +41,51 @@ nav button{flex:1;min-width:0;border:0;font-size:11px;padding:8px 0;color:var(--
 @keyframes ride{0%{transform:translateX(calc(100vw + 80px))}70%,100%{transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){.snow{display:none}#lights .b,#road:after{animation:none}#car{animation:none;left:8px}#dio{display:none}}
 svg.ch{width:100%;height:auto;display:block}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.chk{width:22px;height:22px;margin:0}
+/* спокійний вигляд */
+body{font-size:16px;line-height:1.4}
+.c{border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+h2{font-size:19px;margin:0 0 10px}h2::first-letter{text-transform:uppercase}
+b.n{display:block;font-size:40px;line-height:1.15;margin:2px 0}
+.sums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.sums div{background:var(--bg);border-radius:12px;padding:10px 12px;color:var(--mute);font-size:14px}
+.sums b{display:block;font-size:20px}
+.goal{margin:18px 0 10px;font-size:18px;font-weight:700}
+.goal .row{justify-content:space-between}.goal .row b{color:var(--acc);font-size:24px}
+.goal .bar{height:18px;border-radius:99px;margin:8px 0}.goal .bar i{border-radius:99px}
+.goal p{font-size:17px;font-weight:600;color:var(--ink)}
+#sbody label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+#sbody input{width:130px;margin:0;padding:7px 10px;font-size:15px;text-align:right}
+.cal{gap:5px}.cal p{font-size:12px}
+.cal button{border-color:transparent;background:var(--bg);min-height:50px;font-size:15px}
+.cal button.on{background:var(--acc)}
+.day-h{display:flex;justify-content:space-between;gap:10px;margin-top:18px;font-size:19px;font-weight:700}
+.it{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.it>span{flex:1;min-width:0}.it small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.it>b{font-size:17px;text-align:right;font-variant-numeric:tabular-nums}
+.it button{border:0;padding:6px 8px;color:var(--mute)}
+#deep p{font-size:15px;padding:3px 0}#deep .dot{width:12px;height:12px}
+svg.ch text{font-size:11px}
+nav button{border-radius:12px}nav button.on{background:color-mix(in srgb,var(--acc) 16%,transparent);font-weight:700}
+/* компактніше */
+body{font-size:15px}main{padding-left:12px;padding-right:12px}
+.c{padding:14px;margin-bottom:10px;border-radius:16px}
+h2{font-size:17px;margin:0 0 6px}b.n{font-size:32px}.ava{width:44px;height:44px}
+.sums{margin:8px 0}.sums div{padding:7px 10px;font-size:13px}.sums b{font-size:18px}
+.goal{margin:10px 0 6px;font-size:16px}.goal .row b{font-size:19px}.goal .bar{height:12px;margin:5px 0}.goal p{font-size:15px}
+#joint label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;font-size:13px;color:var(--mute)}
+#sbody input,#joint input:not(.chk){width:120px;margin:0;padding:6px 9px;font-size:15px;text-align:right;background:var(--bg)}
+#sbody button,#cal [data-new]{padding:8px;font-size:14px}
+.cal button{min-height:42px;font-size:14px;border-radius:9px}
+.it{padding:8px 0}.it>b{font-size:16px}.day-h{margin-top:12px;font-size:17px}
+#deep svg{max-height:170px}
 </style></head><body><main>
 <p id="msg">Завантаження…</p>
 <div id="add" hidden><div class="c"><div class="chips" style="grid-template-columns:1fr 1fr"><button data-s="-1">Витрата</button><button data-s="1">Дохід</button></div>
-<input id="sum" type="number" inputmode="decimal" placeholder="0 ₴" aria-label="Сума"><div class="chips" id="cats"></div><div class="row"><input id="newcat" class="gr" maxlength="24" placeholder="Нова категорія" aria-label="Нова категорія"><button id="addcat" style="margin-bottom:8px">Додати</button></div><input id="date" type="date" aria-label="Дата"><button id="save">Зберегти</button></div></div>
+<input id="sum" type="number" inputmode="decimal" placeholder="0 ₴" aria-label="Сума"><div class="chips" id="cats"></div><input id="date" type="date" aria-label="Дата"><button id="save">Зберегти</button></div></div>
 <div id="home" hidden><select id="per" aria-label="Період"><option value="1">Сьогодні</option><option value="7">7 днів</option><option value="m" selected>Цей місяць</option><option value="a">Увесь час</option></select><div id="sbody"></div></div>
 <div id="cal" hidden></div><div id="joint" hidden></div><div id="deep" hidden></div>
 <div id="me" hidden><div class="c"><h2>Мій профіль</h2><div class="row"><div id="pava"></div><label class="gr">Аватарка<input id="file" type="file" accept="image/*"></label></div>
-<label>Ім’я<input id="name" maxlength="20"></label><label>Ціль доходу на місяць, ₴<input id="goal" type="number" inputmode="numeric"></label><button id="share" style="width:100%">Скопіювати посилання для друга</button></div><div id="admin"></div></div>
+<label>Ім’я<input id="name" maxlength="20"></label><label>Ціль доходу на місяць, ₴<input id="goal" type="number" inputmode="numeric"></label><button id="share" style="width:100%">Скопіювати посилання для друга</button></div></div>
 </main><div id="toast" role="status"></div>
 <svg id="lights" aria-hidden="true"></svg><div id="road"></div>
 <button class="egg" id="car" aria-label="Пасатік"><svg width="92" height="34" viewBox="0 0 92 34"><path d="M2 26V17q1-3 5-3l13-2 10-8q2-2 5-2h24q3 0 6 2l11 9 12 3q3 1 3 4v6z" fill="#1d6b74"/><path d="M23 12l9-7h12v8zM47 5h11q2 0 4 1l9 8-24-1z" fill="#a9d3df"/><path d="M2 21h89v3H2z" fill="#1a1d22"/><rect x="85" y="15" width="6" height="4" rx="1" fill="#ffe9a3"/><rect x="2" y="15" width="4" height="5" fill="#d8433b"/><path d="M45 13v10M22 14l-2 9" stroke="#0f464d" fill="none"/><g fill="#111" stroke="#111"><circle cx="21" cy="26" r="7.5"/><circle cx="71" cy="26" r="7.5"/></g><g fill="#cfd5db"><circle cx="21" cy="26" r="4.5"/><circle cx="71" cy="26" r="4.5"/></g><path d="M21 22v8M17 26h8M71 22v8M67 26h8" stroke="#666"/></svg></button>
@@ -71,21 +108,25 @@ const per=x=>{const p=$('per').value;return p==='a'||(p==='m'?x.d.slice(0,7)===d
 const bar=p=>'<div class="bar"><i style="width:'+Math.max(0,Math.min(100,p||0))+'%"></i></div>';
 const who=u=>'<div class="row" data-u="'+esc(u.id)+'">'+ava(u)+'<div class="gr"><h2 style="margin:0">'+esc(u.label)+'</h2><p>'+R[level(inc(u.r))][1]+' '+R[level(inc(u.r))][2]+'</p></div></div>';
 const dm=d=>d.split('-').reverse().join('.');
-const entry=(u,x,i,del)=>'<div class="row" style="margin:6px 0"><div class="gr">'+esc(x.c)+'<p style="font-size:11px">'+esc(u.label)+' · '+dm(x.d)+(x.t?' '+x.t:'')+'</p></div><b class="'+(x.v<0?'neg':'pos')+'">'+x.v+'</b>'+(del&&u.id===me?'<button data-x="'+i+'" aria-label="Видалити">✕</button>':'')+'</div>';
+const sgn=v=>(v>0?'+':v<0?'−':'')+money(Math.abs(v));
+const sums=(i,o)=>'<div class="sums"><div>Дохід<b class="pos">'+money(i)+'</b></div><div>Витрати<b class="neg">'+money(o)+'</b></div></div>';
+const entry=(u,x,i,del)=>'<div class="it"><span>'+esc(x.c)+(x.t?'<small>'+x.t+'</small>':'')+'</span><b class="'+(x.v<0?'neg':'pos')+'">'+sgn(x.v)+'</b>'+(del&&u.id===me?'<button data-x="'+i+'" aria-label="Видалити">✕</button>':'')+'</div>';
 let open='';
 function records(u){let h='',last='';[...u.r.filter(per)].reverse().sort((a,b)=>b.d.localeCompare(a.d)).forEach(x=>{if(x.d!==last){last=x.d;h+='<p style="margin-top:10px"><strong>'+dm(x.d)+'</strong></p>'}h+=entry(u,x,0,false)});return h||'<p>Записів за цей період немає.</p>'}
 function home(){const us=users(),best=Math.max(...us.map(u=>sum(u.r.filter(per))));
 return us.map(u=>{const r=u.r.filter(per),o=exp(r),by={};r.filter(x=>x.v<0).forEach(x=>by[x.c]=(by[x.c]||0)-x.v);
 const t=inc(u.r),n=R[level(t)+1],mon=sum(u.r.filter(x=>x.d.slice(0,7)===day().slice(0,7)));
-return '<div class="c">'+who(u)+'<p>Залишок'+(us.length>1&&best>0&&sum(r)===best?' · 👑 лідер':'')+'</p><b class="n">'+money(sum(r))+'</b><p>Дохід <b class="pos">'+money(inc(r))+'</b> · Витрати <b class="neg">'+money(o)+'</b></p>'
-+Object.keys(by).sort((a,b)=>by[b]-by[a]).map(k=>'<p>'+esc(k)+': '+money(by[k])+'</p>'+bar(by[k]/o*100)).join('')
-+'<p>Ціль місяця: '+money(mon)+' / '+money(goalOf(u))+'</p>'+bar(mon/goalOf(u)*100)+field('goals/'+u.id,goalOf(u),'Змінити ціль, ₴')+'<p>'+(n?'До «'+n[2]+'» ще '+money(n[0]-t):'Максимальний ранг')+'</p>'
+return '<div class="c">'+who(u)+'<p>Залишок'+(us.length>1&&best>0&&sum(r)===best?' · 👑 лідер':'')+'</p><b class="n">'+money(sum(r))+'</b>'+sums(inc(r),o)
++'<div class="goal"><div class="row"><span>🎯 Ціль місяця</span><b>'+(goalOf(u)?Math.max(0,Math.round(mon/goalOf(u)*100)):0)+'%</b></div>'+bar(mon/goalOf(u)*100)+'<p>'+money(mon)+' з '+money(goalOf(u))+'</p></div>'+field('goals/'+u.id,goalOf(u),'Змінити ціль, ₴')+'<p>'+(n?'До «'+n[2]+'» ще '+money(n[0]-t):'Максимальний ранг')+'</p>'
 +'<button data-u="'+esc(u.id)+'" style="width:100%;margin-top:8px">'+(open===u.id?'Сховати записи ▴':'Записи по датах ▾')+'</button>'+(open===u.id?records(u):'')+'</div>'}).join('')+(us.length<2?'<p>Суперник з’явиться після свого першого запису.</p>':'')}
 function cal(){const y=month.getFullYear(),m=month.getMonth(),len=new Date(y,m+1,0).getDate(),skip=(new Date(y,m,1).getDay()+6)%7;
 let h='<div class="c"><div class="row"><button data-m="-1" aria-label="Попередній місяць">‹</button><h2 class="gr" style="text-align:center">'+month.toLocaleDateString('uk',{month:'long',year:'numeric'})+'</h2><button data-m="1" aria-label="Наступний місяць">›</button></div><div class="cal">'+['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].map(d=>'<p>'+d+'</p>').join('')+'<span></span>'.repeat(skip);
 for(let i=1;i<=len;i++){const d=iso(new Date(y,m,i)),r=mine.r.filter(x=>x.d===d),n=Math.round(sum(r));h+='<button data-d="'+d+'" class="'+(d===sel?'on':'')+'">'+i+(r.length?'<small class="'+(d===sel?'':n<0?'neg':'pos')+'">'+n+'</small>':'')+'</button>'}
-h+='</div></div><div class="c"><h2>'+sel.split('-').reverse().join('.')+'</h2>';
-users().forEach(u=>{h+='<p><strong>'+esc(u.label)+'</strong></p>';u.r.forEach((x,i)=>{if(x.d===sel)h+=entry(u,x,i,true)})});
+h+='</div></div><div class="c"><h2>'+new Date(sel+'T12:00').toLocaleDateString('uk',{weekday:'long',day:'numeric',month:'long'})+'</h2>';
+let any=false;
+users().forEach(u=>{const L=u.r.map((x,i)=>[x,i]).filter(([x])=>x.d===sel).sort(([a],[b])=>(b.v>0)-(a.v>0)||Math.abs(b.v)-Math.abs(a.v));if(!L.length)return;any=true;const r=L.map(p=>p[0]);
+h+='<div class="day-h"><span>'+esc(u.label)+'</span><span class="'+(sum(r)<0?'neg':'pos')+'">'+sgn(sum(r))+'</span></div>'+sums(inc(r),exp(r))+L.map(([x,i])=>entry(u,x,i,true)).join('')});
+if(!any)h+='<p>Цього дня записів немає.</p>';
 return h+'<button data-new="1" style="width:100%;margin-top:10px">Додати на цю дату</button></div>'}
 let G={},S={},pick='';
 const goalOf=u=>Number(G[u.id]??u.goal)||0,typing=i=>document.activeElement.tagName==='INPUT'&&$(i).contains(document.activeElement);
@@ -108,7 +149,12 @@ const now=new Date(),months=[5,4,3,2,1,0].map(i=>new Date(now.getFullYear(),now.
 const week=[1,2,3,4,5,6,0].map(w=>exp(r.filter(x=>new Date(x.d+'T12:00').getDay()===w)));
 const card=(h,b)=>'<div class="c"><h2>'+h+'</h2>'+b+'</div>';
 return '<div class="chips" style="grid-template-columns:1fr 1fr">'+us.map(x=>'<button data-who="'+esc(x.id)+'" class="'+(x.id===u.id?'on':'')+'">'+esc(x.label)+'</button>').join('')+'</div><p>Період як на «Головній»: '+$('per').selectedOptions[0].text+'</p>'
-+card('Цифри','<p>Дохід: <b class="pos">'+money(inc(r))+'</b></p><p>Витрати: <b class="neg">'+money(exp(r))+'</b></p><p>Записів: '+r.length+', днів із записами: '+n+'</p><p>Середні витрати за такий день: '+money(n?exp(r)/n:0)+'</p><p>Відкладається з доходу: '+(inc(r)?Math.round(sum(r)/inc(r)*100):0)+'%</p><p>Найбільша витрата: '+(big?esc(big.c)+' '+money(-big.v)+' ('+dm(big.d)+')':'немає')+'</p><p>Найкращий день: '+(best?dm(best)+', '+money(days[best]):'немає')+'</p>')
++card('Головне','<p>Залишок</p><b class="n">'+money(sum(r))+'</b>'+sums(inc(r),exp(r))+[
+['Відкладається з доходу',(inc(r)?Math.round(sum(r)/inc(r)*100):0)+'%'],
+['Середні витрати за день',money(n?exp(r)/n:0)],
+['Найбільша витрата',big?money(-big.v)+'<small>'+esc(big.c)+', '+dm(big.d)+'</small>':'немає'],
+['Найкращий день',best?money(days[best])+'<small>'+dm(best)+'</small>':'немає'],
+['Записів / днів',r.length+' / '+n]].map(([k,v])=>'<div class="it"><span>'+k+'</span><b>'+v+'</b></div>').join(''))
 +card('Куди йдуть гроші',donut(by))+card('Капітал за 30 днів',line(trend))
 +card('6 місяців: дохід і витрати',columns(months.map(d=>d.toLocaleDateString('uk',{month:'short'})),months.map(d=>inc(of(d))),months.map(d=>exp(of(d)))))
 +card('Витрати по днях тижня',columns(['Пн','Вт','Ср','Чт','Пт','Сб','Нд'],week))}
@@ -116,40 +162,21 @@ function put(path,val){if(!ready){toast('Ще немає зв’язку з ба
 if(p[0]==='goals')G[p[1]]=val;else if(p.length===2)S[p[1]]=val;else (S[p[1]]=S[p[1]]||{})[p[2]]=val;
 queue=queue.then(()=>fetch(url+'/'+path+'.json',{method:'PUT',body:JSON.stringify(val)})).then(r=>{if(!r.ok)throw 0;toast('Збережено')}).catch(()=>toast('Не збереглося, перевірте інтернет'));setTimeout(draw)}
 document.addEventListener('change',e=>{const t=e.target,path=t.dataset.path;if(!path)return;t.blur();put(path,t.type==='checkbox'?t.checked:t.type==='text'?t.value.trim():Math.max(0,+t.value||0))});
-const custom=()=>Object.entries(S.cats||{}).filter(([,x])=>x&&x.n).map(([k,x])=>({k,n:String(x.n),s:x.s===1?1:-1}));
-function admin(){let h='';const boss=S.admin===me;
-if(!S.admin)h+='<div class="c"><p>Головний може видаляти користувачів.</p><button data-boss="1" style="width:100%">Я головний</button></div>';
-if(boss)h+='<div class="c"><h2>Користувачі</h2>'+(users().filter(u=>u.id!==me).map(u=>'<div class="row" style="margin:6px 0">'+ava(u)+'<div class="gr">'+esc(u.label)+'<p>записів: '+u.r.length+'</p></div><button data-kill="'+esc(u.id)+'">Видалити</button></div>').join('')||'<p>Крім вас, нікого немає.</p>')+'</div>';
-const bin=Object.entries(T);if(boss&&bin.length)h+='<div class="c"><h2>🗑 Кошик</h2>'+bin.map(([id,x])=>'<div style="margin:8px 0"><p><strong>'+esc(x.p&&x.p.name||'Раб системи')+'</strong> · записів: '+(x.p&&x.p.r?x.p.r.length:0)+'</p><div class="row"><button class="gr" data-back="'+esc(id)+'">Відновити</button><button class="gr neg" data-wipe="'+esc(id)+'">Видалити назавжди</button></div></div>').join('')+'</div>';
-const c=custom();if(c.length)h+='<div class="c"><h2>Свої категорії</h2>'+c.map(x=>'<div class="row" style="margin:6px 0"><span class="gr">'+esc(x.n)+' <small>('+(x.s>0?'дохід':'витрата')+')</small></span><button data-dc="'+esc(x.k)+'" aria-label="Видалити категорію">✕</button></div>').join('')+'</div>';
-return h}
-let T={},RAW={};
-function patch(body,ok){if(!ready||S.admin!==me)return;queue=queue.then(()=>fetch(url+'.json',{method:'PATCH',body:JSON.stringify(body)})).then(r=>{if(!r.ok)throw 0;toast(ok);load()}).catch(()=>toast('Не вийшло, перевірте інтернет'))}
-const spots=id=>({['p/'+id]:'p',['goals/'+id]:'goal',['shared/in/'+id]:'in',['shared/base/'+id]:'base'});
-function kill(id){if(id===me||!RAW[id])return;const keep={p:RAW[id],goal:G[id]??null,in:(S.in||{})[id]??null,base:(S.base||{})[id]??null},b={['trash/'+id]:keep};
-for(const path in spots(id))b[path]=null;patch(b,'Перенесено в кошик')}
-function restore(id){const x=T[id];if(!x)return;const b={['trash/'+id]:null};for(const[path,k]of Object.entries(spots(id)))b[path]=x[k]??null;patch(b,'Відновлено')}
 function draw(){
 if(!$('home').hidden&&!typing('sbody'))$('sbody').innerHTML=home();
 if(!$('cal').hidden)$('cal').innerHTML=cal();
-if(!$('me').hidden){$('pava').innerHTML=ava(mine);for(const k of ['name','goal'])if(document.activeElement!==$(k))$(k).value=mine[k];$('name').placeholder=users()[0].label;$('goal').value=goalOf({...mine,id:me});$('admin').innerHTML=admin()}
+if(!$('me').hidden){$('pava').innerHTML=ava(mine);for(const k of ['name','goal'])if(document.activeElement!==$(k))$(k).value=mine[k];$('name').placeholder=users()[0].label;$('goal').value=goalOf({...mine,id:me})}
 if(!$('joint').hidden&&!typing('joint'))$('joint').innerHTML=joint();
 if(!$('deep').hidden)$('deep').innerHTML=deep();
-if(!$('add').hidden){$('cats').innerHTML=[...new Set([...C[sign],...custom().filter(x=>x.s===sign).map(x=>x.n)])].map(c=>'<button data-c="'+esc(c)+'" class="'+(c===cat?'on':'')+'">'+esc(c)+'</button>').join('');document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===sign))}}
+if(!$('add').hidden){$('cats').innerHTML=C[sign].map(c=>'<button data-c="'+c+'" class="'+(c===cat?'on':'')+'">'+c+'</button>').join('');document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===sign))}}
 function tab(t){for(const i of ['home','add','cal','me','joint','deep'])$(i).hidden=i!==t;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));draw();scrollTo(0,0)}
 function toast(t){$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2500)}
 let url='',timerLoad;
 const store=(k,v)=>{try{v===undefined?localStorage.removeItem(k):localStorage[k]=v}catch(e){}},read=k=>{try{return localStorage[k]}catch(e){}};
-function send(){const body=read('dirty');if(!body)return;queue=queue.then(async()=>{for(const node of ['trash/','gone/']){const q=await fetch(url+'/'+node+me+'.json',{cache:'no-store'});if(!q.ok)throw 0;if(await q.json())return null}return fetch(url+'/p/'+me+'.json',{method:'PUT',body})}).then(r=>{if(!r)return;if(!r.ok)throw 0;if(read('dirty')===body)store('dirty');$('msg').textContent=''}).catch(()=>$('msg').textContent='Немає зв’язку. Запис збережено на телефоні й відправиться пізніше.')}
+function send(){const body=read('dirty');if(!body)return;queue=queue.then(()=>fetch(url+'/p/'+me+'.json',{method:'PUT',body})).then(r=>{if(!r.ok)throw 0;if(read('dirty')===body)store('dirty');$('msg').textContent=''}).catch(()=>$('msg').textContent='Немає зв’язку. Запис збережено на телефоні й відправиться пізніше.')}
 function save(){const body=JSON.stringify(mine);store('dirty',body);store('mine',body);draw();send()}
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-u]');if(!b)return;const k=b.dataset;
 if(k.who){pick=k.who;draw()}
-if(k.boss)put('shared/admin',me);
-if(k.back)restore(k.back);
-if(k.wipe){if(b.textContent!=='Точно?'){b.textContent='Точно?';return}patch({['trash/'+k.wipe]:null,['gone/'+k.wipe]:true},'Видалено назавжди')}
-if(k.kill){if(b.textContent!=='Точно?'){b.textContent='Точно?';return}kill(k.kill)}
-if(k.dc){if(b.textContent!=='Точно?'){b.textContent='Точно?';return}put('shared/cats/'+k.dc,null)}
-if(b.id==='addcat'){const n=$('newcat').value.trim();if(!n){$('newcat').focus();return}if(!ready){toast('Ще немає зв’язку з базою');return}cat=n;$('newcat').value='';put('shared/cats/'+Date.now().toString(36)+me.slice(0,4),{n,s:sign})}
 if(k.u){open=open===k.u?'':k.u;draw()}
 if(k.t){if(k.t==='add')$('date').value=day();tab(k.t)}
 if(k.s){sign=+k.s;cat=C[sign][0];draw()}
@@ -186,13 +213,10 @@ let code=location.hash.slice(1);
 try{if(!/^[a-f0-9]{24}$/.test(code))code=localStorage.code||rnd();localStorage.code=code;me=localStorage.uid||(localStorage.uid=rnd())}catch(e){me=rnd()}
 history.replaceState(null,'','#'+code);url=DB+'/duel/'+code;
 async function fetchAll(){try{const res=await fetch(url+'.json',{cache:'no-store'});if(!res.ok)throw 0;const data=await res.json();
-all=Object.entries(data&&data.p||{}).map(([id,u])=>({id,...clean(u||{})}));G=data&&data.goals||{};S=data&&data.shared||{};store('shared',JSON.stringify(S));T=data&&data.trash||{};RAW=data&&data.p||{};
-if(data&&data.gone&&data.gone[me]){['mine','dirty','uid'].forEach(k=>store(k));location.reload();return}
-const own=all.find(u=>u.id===me);
-if(own&&!read('dirty')){const{id,...rest}=own;mine=rest;store('mine',JSON.stringify(mine))}ready=!T[me];if(T[me])$('msg').textContent='Вас видалено. Попросіть головного відновити.';else if(!read('dirty'))$('msg').textContent='';draw()}
+all=Object.entries(data&&data.p||{}).map(([id,u])=>({id,...clean(u||{})}));G=data&&data.goals||{};S=data&&data.shared||{};const own=all.find(u=>u.id===me);
+if(own&&!read('dirty')){const{id,...rest}=own;mine=rest;store('mine',JSON.stringify(mine))}ready=true;if(!read('dirty'))$('msg').textContent='';draw()}
 catch(e){$('msg').textContent='Немає зв’язку з базою. Перевірте інтернет.'}}
 const load=()=>{clearTimeout(timerLoad);timerLoad=setTimeout(fetchAll,150)};
-try{S=JSON.parse(read('shared')||'{}')}catch(e){}
 try{const c=read('dirty')||read('mine');if(c){mine=clean(JSON.parse(c));ready=true;$('msg').textContent='';draw()}}catch(e){}
 const es=new EventSource(url+'.json');es.addEventListener('put',load);es.addEventListener('patch',load);
 const resume=()=>{send();load()};addEventListener('online',resume);

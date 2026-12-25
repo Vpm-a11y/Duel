@@ -81,11 +81,11 @@ h2{font-size:17px;margin:0 0 6px}b.n{font-size:32px}.ava{width:44px;height:44px}
 </style></head><body><main>
 <p id="msg">Завантаження…</p>
 <div id="add" hidden><div class="c"><div class="chips" style="grid-template-columns:1fr 1fr"><button data-s="-1">Витрата</button><button data-s="1">Дохід</button></div>
-<input id="sum" type="number" inputmode="decimal" placeholder="0 ₴" aria-label="Сума"><div class="chips" id="cats"></div><input id="date" type="date" aria-label="Дата"><button id="save">Зберегти</button></div></div>
+<input id="sum" type="number" inputmode="decimal" placeholder="0 ₴" aria-label="Сума"><div class="chips" id="cats"></div><div class="row"><input id="newcat" class="gr" maxlength="24" placeholder="Нова категорія" aria-label="Нова категорія"><button id="addcat" style="margin-bottom:8px">Додати</button></div><input id="date" type="date" aria-label="Дата"><button id="save">Зберегти</button></div></div>
 <div id="home" hidden><select id="per" aria-label="Період"><option value="1">Сьогодні</option><option value="7">7 днів</option><option value="m" selected>Цей місяць</option><option value="a">Увесь час</option></select><div id="sbody"></div></div>
 <div id="cal" hidden></div><div id="joint" hidden></div><div id="deep" hidden></div>
 <div id="me" hidden><div class="c"><h2>Мій профіль</h2><div class="row"><div id="pava"></div><label class="gr">Аватарка<input id="file" type="file" accept="image/*"></label></div>
-<label>Ім’я<input id="name" maxlength="20"></label><label>Ціль доходу на місяць, ₴<input id="goal" type="number" inputmode="numeric"></label><button id="share" style="width:100%">Скопіювати посилання для друга</button></div></div>
+<label>Ім’я<input id="name" maxlength="20"></label><label>Ціль доходу на місяць, ₴<input id="goal" type="number" inputmode="numeric"></label><button id="share" style="width:100%">Скопіювати посилання для друга</button></div><div id="admin"></div></div>
 </main><div id="toast" role="status"></div>
 <svg id="lights" aria-hidden="true"></svg><div id="road"></div>
 <button class="egg" id="car" aria-label="Пасатік"><svg width="92" height="34" viewBox="0 0 92 34"><path d="M2 26V17q1-3 5-3l13-2 10-8q2-2 5-2h24q3 0 6 2l11 9 12 3q3 1 3 4v6z" fill="#1d6b74"/><path d="M23 12l9-7h12v8zM47 5h11q2 0 4 1l9 8-24-1z" fill="#a9d3df"/><path d="M2 21h89v3H2z" fill="#1a1d22"/><rect x="85" y="15" width="6" height="4" rx="1" fill="#ffe9a3"/><rect x="2" y="15" width="4" height="5" fill="#d8433b"/><path d="M45 13v10M22 14l-2 9" stroke="#0f464d" fill="none"/><g fill="#111" stroke="#111"><circle cx="21" cy="26" r="7.5"/><circle cx="71" cy="26" r="7.5"/></g><g fill="#cfd5db"><circle cx="21" cy="26" r="4.5"/><circle cx="71" cy="26" r="4.5"/></g><path d="M21 22v8M17 26h8M71 22v8M67 26h8" stroke="#666"/></svg></button>
@@ -162,21 +162,40 @@ function put(path,val){if(!ready){toast('Ще немає зв’язку з ба
 if(p[0]==='goals')G[p[1]]=val;else if(p.length===2)S[p[1]]=val;else (S[p[1]]=S[p[1]]||{})[p[2]]=val;
 queue=queue.then(()=>fetch(url+'/'+path+'.json',{method:'PUT',body:JSON.stringify(val)})).then(r=>{if(!r.ok)throw 0;toast('Збережено')}).catch(()=>toast('Не збереглося, перевірте інтернет'));setTimeout(draw)}
 document.addEventListener('change',e=>{const t=e.target,path=t.dataset.path;if(!path)return;t.blur();put(path,t.type==='checkbox'?t.checked:t.type==='text'?t.value.trim():Math.max(0,+t.value||0))});
+const custom=()=>Object.entries(S.cats||{}).filter(([,x])=>x&&x.n).map(([k,x])=>({k,n:String(x.n),s:x.s===1?1:-1}));
+function admin(){let h='';const boss=S.admin===me;
+if(!S.admin)h+='<div class="c"><p>Головний може видаляти користувачів.</p><button data-boss="1" style="width:100%">Я головний</button></div>';
+if(boss)h+='<div class="c"><h2>Користувачі</h2>'+(users().filter(u=>u.id!==me).map(u=>'<div class="row" style="margin:6px 0">'+ava(u)+'<div class="gr">'+esc(u.label)+'<p>записів: '+u.r.length+'</p></div><button data-kill="'+esc(u.id)+'">Видалити</button></div>').join('')||'<p>Крім вас, нікого немає.</p>')+'</div>';
+const bin=Object.entries(T);if(boss&&bin.length)h+='<div class="c"><h2>🗑 Кошик</h2>'+bin.map(([id,x])=>'<div style="margin:8px 0"><p><strong>'+esc(x.p&&x.p.name||'Раб системи')+'</strong> · записів: '+(x.p&&x.p.r?x.p.r.length:0)+'</p><div class="row"><button class="gr" data-back="'+esc(id)+'">Відновити</button><button class="gr neg" data-wipe="'+esc(id)+'">Видалити назавжди</button></div></div>').join('')+'</div>';
+const c=custom();if(c.length)h+='<div class="c"><h2>Свої категорії</h2>'+c.map(x=>'<div class="row" style="margin:6px 0"><span class="gr">'+esc(x.n)+' <small>('+(x.s>0?'дохід':'витрата')+')</small></span><button data-dc="'+esc(x.k)+'" aria-label="Видалити категорію">✕</button></div>').join('')+'</div>';
+return h}
+let T={},RAW={};
+function patch(body,ok){if(!ready||S.admin!==me)return;queue=queue.then(()=>fetch(url+'.json',{method:'PATCH',body:JSON.stringify(body)})).then(r=>{if(!r.ok)throw 0;toast(ok);load()}).catch(()=>toast('Не вийшло, перевірте інтернет'))}
+const spots=id=>({['p/'+id]:'p',['goals/'+id]:'goal',['shared/in/'+id]:'in',['shared/base/'+id]:'base'});
+function kill(id){if(id===me||!RAW[id])return;const keep={p:RAW[id],goal:G[id]??null,in:(S.in||{})[id]??null,base:(S.base||{})[id]??null},b={['trash/'+id]:keep};
+for(const path in spots(id))b[path]=null;patch(b,'Перенесено в кошик')}
+function restore(id){const x=T[id];if(!x)return;const b={['trash/'+id]:null};for(const[path,k]of Object.entries(spots(id)))b[path]=x[k]??null;patch(b,'Відновлено')}
 function draw(){
 if(!$('home').hidden&&!typing('sbody'))$('sbody').innerHTML=home();
 if(!$('cal').hidden)$('cal').innerHTML=cal();
-if(!$('me').hidden){$('pava').innerHTML=ava(mine);for(const k of ['name','goal'])if(document.activeElement!==$(k))$(k).value=mine[k];$('name').placeholder=users()[0].label;$('goal').value=goalOf({...mine,id:me})}
+if(!$('me').hidden){$('pava').innerHTML=ava(mine);for(const k of ['name','goal'])if(document.activeElement!==$(k))$(k).value=mine[k];$('name').placeholder=users()[0].label;$('goal').value=goalOf({...mine,id:me});$('admin').innerHTML=admin()}
 if(!$('joint').hidden&&!typing('joint'))$('joint').innerHTML=joint();
 if(!$('deep').hidden)$('deep').innerHTML=deep();
-if(!$('add').hidden){$('cats').innerHTML=C[sign].map(c=>'<button data-c="'+c+'" class="'+(c===cat?'on':'')+'">'+c+'</button>').join('');document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===sign))}}
+if(!$('add').hidden){$('cats').innerHTML=[...new Set([...C[sign],...custom().filter(x=>x.s===sign).map(x=>x.n)])].map(c=>'<button data-c="'+esc(c)+'" class="'+(c===cat?'on':'')+'">'+esc(c)+'</button>').join('');document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===sign))}}
 function tab(t){for(const i of ['home','add','cal','me','joint','deep'])$(i).hidden=i!==t;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));draw();scrollTo(0,0)}
 function toast(t){$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2500)}
 let url='',timerLoad;
 const store=(k,v)=>{try{v===undefined?localStorage.removeItem(k):localStorage[k]=v}catch(e){}},read=k=>{try{return localStorage[k]}catch(e){}};
-function send(){const body=read('dirty');if(!body)return;queue=queue.then(()=>fetch(url+'/p/'+me+'.json',{method:'PUT',body})).then(r=>{if(!r.ok)throw 0;if(read('dirty')===body)store('dirty');$('msg').textContent=''}).catch(()=>$('msg').textContent='Немає зв’язку. Запис збережено на телефоні й відправиться пізніше.')}
+function send(){const body=read('dirty');if(!body)return;queue=queue.then(async()=>{for(const node of ['trash/','gone/']){const q=await fetch(url+'/'+node+me+'.json',{cache:'no-store'});if(!q.ok)throw 0;if(await q.json())return null}return fetch(url+'/p/'+me+'.json',{method:'PUT',body})}).then(r=>{if(!r)return;if(!r.ok)throw 0;if(read('dirty')===body)store('dirty');$('msg').textContent=''}).catch(()=>$('msg').textContent='Немає зв’язку. Запис збережено на телефоні й відправиться пізніше.')}
 function save(){const body=JSON.stringify(mine);store('dirty',body);store('mine',body);draw();send()}
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-u]');if(!b)return;const k=b.dataset;
 if(k.who){pick=k.who;draw()}
+if(k.boss)put('shared/admin',me);
+if(k.back)restore(k.back);
+if(k.wipe){if(b.textContent!=='Точно?'){b.textContent='Точно?';return}patch({['trash/'+k.wipe]:null,['gone/'+k.wipe]:true},'Видалено назавжди')}
+if(k.kill){if(b.textContent!=='Точно?'){b.textContent='Точно?';return}kill(k.kill)}
+if(k.dc){if(b.textContent!=='Точно?'){b.textContent='Точно?';return}put('shared/cats/'+k.dc,null)}
+if(b.id==='addcat'){const n=$('newcat').value.trim();if(!n){$('newcat').focus();return}if(!ready){toast('Ще немає зв’язку з базою');return}cat=n;$('newcat').value='';put('shared/cats/'+Date.now().toString(36)+me.slice(0,4),{n,s:sign})}
 if(k.u){open=open===k.u?'':k.u;draw()}
 if(k.t){if(k.t==='add')$('date').value=day();tab(k.t)}
 if(k.s){sign=+k.s;cat=C[sign][0];draw()}
@@ -213,10 +232,13 @@ let code=location.hash.slice(1);
 try{if(!/^[a-f0-9]{24}$/.test(code))code=localStorage.code||rnd();localStorage.code=code;me=localStorage.uid||(localStorage.uid=rnd())}catch(e){me=rnd()}
 history.replaceState(null,'','#'+code);url=DB+'/duel/'+code;
 async function fetchAll(){try{const res=await fetch(url+'.json',{cache:'no-store'});if(!res.ok)throw 0;const data=await res.json();
-all=Object.entries(data&&data.p||{}).map(([id,u])=>({id,...clean(u||{})}));G=data&&data.goals||{};S=data&&data.shared||{};const own=all.find(u=>u.id===me);
-if(own&&!read('dirty')){const{id,...rest}=own;mine=rest;store('mine',JSON.stringify(mine))}ready=true;if(!read('dirty'))$('msg').textContent='';draw()}
+all=Object.entries(data&&data.p||{}).map(([id,u])=>({id,...clean(u||{})}));G=data&&data.goals||{};S=data&&data.shared||{};store('shared',JSON.stringify(S));T=data&&data.trash||{};RAW=data&&data.p||{};
+if(data&&data.gone&&data.gone[me]){['mine','dirty','uid'].forEach(k=>store(k));location.reload();return}
+const own=all.find(u=>u.id===me);
+if(own&&!read('dirty')){const{id,...rest}=own;mine=rest;store('mine',JSON.stringify(mine))}ready=!T[me];if(T[me])$('msg').textContent='Вас видалено. Попросіть головного відновити.';else if(!read('dirty'))$('msg').textContent='';draw()}
 catch(e){$('msg').textContent='Немає зв’язку з базою. Перевірте інтернет.'}}
 const load=()=>{clearTimeout(timerLoad);timerLoad=setTimeout(fetchAll,150)};
+try{S=JSON.parse(read('shared')||'{}')}catch(e){}
 try{const c=read('dirty')||read('mine');if(c){mine=clean(JSON.parse(c));ready=true;$('msg').textContent='';draw()}}catch(e){}
 const es=new EventSource(url+'.json');es.addEventListener('put',load);es.addEventListener('patch',load);
 const resume=()=>{send();load()};addEventListener('online',resume);

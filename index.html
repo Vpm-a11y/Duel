@@ -9,7 +9,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d0f13;--card:#171a21;--ink:#eceef2;--mute:#8b91a0;--line:#272b35;--acc:#e8b339;--green:#4ccf8e;--red:#ff7468;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#0d0f13;--card:#171a21;--ink:#eceef2;--mute:#8b91a0;--line:#272b35;--acc:#e8b339;--green:#4ccf8e;--red:#ff7468;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}
-main{max-width:480px;margin:auto;padding:14px 14px 84px}
+main{max-width:480px;margin:auto;padding:26px 14px 150px}
 .c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
 h2{font-size:17px;margin:4px 0 10px}p{margin:3px 0;color:var(--mute)}b.n{font-size:24px;font-variant-numeric:tabular-nums}
 .row{display:flex;gap:10px;align-items:center}.row>.gr{flex:1;min-width:0}
@@ -25,6 +25,17 @@ button.on,#save{background:var(--acc);color:var(--on);border-color:var(--acc)}#s
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
 nav button{flex:1;border:0;font-size:12px;padding:8px 0;color:var(--mute)}nav button.on{background:none;color:var(--acc)}
 #toast{position:fixed;left:14px;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:12px;padding:12px;text-align:center;font-weight:700}#toast:empty{display:none}
+:root{--bg:#eef5f1;--line:#cfe0d8;--acc:#d99a14}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081713;--card:#10251f;--line:#24483b;--acc:#f2c14e}}
+.c{border-top:3px solid #c8423b}button.on,#save{background:var(--acc)}
+.lights{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:14px;background:radial-gradient(circle,#ff5a4f 4px,#0000 5px) 0 0/48px 14px,radial-gradient(circle,#ffd35c 4px,#0000 5px) 16px 0/48px 14px,radial-gradient(circle,#46d38a 4px,#0000 5px) 32px 0/48px 14px;animation:blink 1.6s steps(2) infinite;z-index:3}
+@keyframes blink{50%{opacity:.45}}
+.snow{position:fixed;top:-20px;color:#fff;opacity:.6;pointer-events:none;animation:snow linear infinite;text-shadow:0 0 2px #6aa}
+@keyframes snow{to{transform:translate(30px,105vh)}}
+.egg{position:fixed;background:none;border:0;padding:0;bottom:calc(66px + env(safe-area-inset-bottom,0px));line-height:0;z-index:2}
+#tree{right:6px}#car{left:-80px;animation:drive 18s linear infinite}
+@keyframes drive{0%{transform:translateX(0)}45%,100%{transform:translateX(calc(100vw + 90px))}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.lights{animation:none}#car{animation:none;left:8px}}
 </style></head><body><main>
 <p id="msg">Завантаження…</p>
 <div id="add" hidden><div class="c"><div class="chips" style="grid-template-columns:1fr 1fr"><button data-s="-1">Витрата</button><button data-s="1">Дохід</button></div>
@@ -34,6 +45,9 @@ nav button{flex:1;border:0;font-size:12px;padding:8px 0;color:var(--mute)}nav bu
 <div id="me" hidden><div class="c"><h2>Мій профіль</h2><div class="row"><div id="pava"></div><label class="gr">Аватарка<input id="file" type="file" accept="image/*"></label></div>
 <label>Ім’я<input id="name" maxlength="20"></label><label>Ціль доходу на місяць, ₴<input id="goal" type="number" inputmode="numeric"></label><button id="share" style="width:100%">Скопіювати посилання для друга</button></div></div>
 </main><div id="toast" role="status"></div>
+<div class="lights" aria-hidden="true"></div>
+<button class="egg" id="car" aria-label="Пасатік"><svg width="66" height="30" viewBox="0 0 66 30"><path d="M3 22V15l12-2 8-8h19l9 8 12 2v7z" fill="#b8c2cc"/><path d="M19 13l6-6h7v6zM35 7h6l7 6H35z" fill="#27405c"/><rect x="60" y="16" width="4" height="3" fill="#ffd35c"/><circle cx="17" cy="23" r="6" fill="#15171c" stroke="#ddd" stroke-width="2"/><circle cx="50" cy="23" r="6" fill="#15171c" stroke="#ddd" stroke-width="2"/></svg></button>
+<button class="egg" id="tree" aria-label="Ялинка"><svg width="44" height="58" viewBox="0 0 44 58"><rect x="18" y="47" width="8" height="9" fill="#7a5230"/><path d="M22 8L34 24H10zM22 18L38 36H6zM22 28L42 49H2z" fill="#1f8a55"/><path d="M22 0l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z" fill="#ffd35c"/><circle cx="17" cy="23" r="2.5" fill="#ff5a4f"/><circle cx="28" cy="33" r="2.5" fill="#ffd35c"/><circle cx="13" cy="43" r="2.5" fill="#5ab4ff"/><circle cx="30" cy="44" r="2.5" fill="#ff5a4f"/></svg></button>
 <nav><button data-t="home">🏠<br>Головна</button><button data-t="add">➕<br>Внести</button><button data-t="cal">📅<br>Календар</button><button data-t="me">👤<br>Профіль</button></nav>
 <script>
 const $=i=>document.getElementById(i),iso=x=>x.toLocaleDateString('sv'),day=(n=0)=>{const x=new Date();x.setDate(x.getDate()-n);return iso(x)};
@@ -51,12 +65,12 @@ const per=x=>{const p=$('per').value;return p==='a'||(p==='m'?x.d.slice(0,7)===d
 const bar=p=>'<div class="bar"><i style="width:'+Math.max(0,Math.min(100,p||0))+'%"></i></div>';
 const who=u=>'<div class="row" data-u="'+esc(u.id)+'">'+ava(u)+'<div class="gr"><h2 style="margin:0">'+esc(u.label)+'</h2><p>'+R[level(inc(u.r))][1]+' '+R[level(inc(u.r))][2]+'</p></div></div>';
 const dm=d=>d.split('-').reverse().join('.');
-const entry=(u,x,i,del)=>'<div class="row" style="margin:6px 0"><div class="gr">'+esc(x.c)+'<p style="font-size:11px">'+esc(u.label)+(x.t?' · '+x.t:'')+'</p></div><b class="'+(x.v<0?'neg':'pos')+'">'+x.v+'</b>'+(del&&u.id===me?'<button data-x="'+i+'" aria-label="Видалити">✕</button>':'')+'</div>';
+const entry=(u,x,i,del)=>'<div class="row" style="margin:6px 0"><div class="gr">'+esc(x.c)+'<p style="font-size:11px">'+esc(u.label)+' · '+dm(x.d)+(x.t?' '+x.t:'')+'</p></div><b class="'+(x.v<0?'neg':'pos')+'">'+x.v+'</b>'+(del&&u.id===me?'<button data-x="'+i+'" aria-label="Видалити">✕</button>':'')+'</div>';
 let open='';
 function records(u){let h='',last='';[...u.r.filter(per)].reverse().sort((a,b)=>b.d.localeCompare(a.d)).forEach(x=>{if(x.d!==last){last=x.d;h+='<p style="margin-top:10px"><strong>'+dm(x.d)+'</strong></p>'}h+=entry(u,x,0,false)});return h||'<p>Записів за цей період немає.</p>'}
 function home(){const us=users(),best=Math.max(...us.map(u=>sum(u.r.filter(per))));
 return us.map(u=>{const r=u.r.filter(per),o=exp(r),by={};r.filter(x=>x.v<0).forEach(x=>by[x.c]=(by[x.c]||0)-x.v);
-const t=inc(u.r),n=R[level(t)+1],mon=inc(u.r.filter(x=>x.d.slice(0,7)===day().slice(0,7)));
+const t=inc(u.r),n=R[level(t)+1],mon=sum(u.r.filter(x=>x.d.slice(0,7)===day().slice(0,7)));
 return '<div class="c">'+who(u)+'<p>Залишок'+(us.length>1&&best>0&&sum(r)===best?' · 👑 лідер':'')+'</p><b class="n">'+money(sum(r))+'</b><p>Дохід <b class="pos">'+money(inc(r))+'</b> · Витрати <b class="neg">'+money(o)+'</b></p>'
 +Object.keys(by).sort((a,b)=>by[b]-by[a]).map(k=>'<p>'+esc(k)+': '+money(by[k])+'</p>'+bar(by[k]/o*100)).join('')
 +'<p>Ціль місяця: '+money(mon)+' / '+money(u.goal)+'</p>'+bar(mon/u.goal*100)+'<p>'+(n?'До «'+n[2]+'» ще '+money(n[0]-t):'Максимальний ранг')+'</p>'
@@ -86,8 +100,13 @@ if(k.new){$('date').value=sel;tab('add')}
 if(k.x&&ready){if(b.textContent==='✕'){b.textContent='Точно?';return}mine.r.splice(+k.x,1);save()}
 if(b.id==='save'){const v=parseFloat($('sum').value);if(!ready){toast('Ще немає зв’язку з базою');return}if(!(v>0)){$('sum').focus();return}
 const was=level(inc(mine.r));mine.r.push({d:$('date').value||day(),c:cat,v:sign*v,t:new Date().toTimeString().slice(0,5)});$('sum').value='';save();const now=level(inc(mine.r));
-toast(now>was?'Новий ранг: '+R[now][1]+' '+R[now][2]:'Збережено: '+(sign>0?'+':'−')+money(v))}});
+const egg={'Пасатік (бензин)':'Пасатік напоєний ⛽','Хондаділда (бензин)':'Хондаділда каже дякую ⛽','Вкусняшкі':'Ням-ням 🍬','Підарунки':'Санта схвалює 🎅'}[cat];
+toast(now>was?'Новий ранг: '+R[now][1]+' '+R[now][2]:sign<0&&egg?egg:'Збережено: '+(sign>0?'+':'−')+money(v))}});
 try{const p=localStorage.per;if(['1','7','m','a'].includes(p))$('per').value=p}catch(e){}
+for(let i=0;i<22;i++){const f=document.createElement('span');f.className='snow';f.textContent='❄';f.setAttribute('aria-hidden','true');f.style.cssText='left:'+Math.random()*100+'vw;font-size:'+(8+Math.random()*9)+'px;animation-duration:'+(7+Math.random()*9)+'s;animation-delay:-'+Math.random()*12+'s';document.body.append(f)}
+let honks=0;
+$('car').onclick=()=>toast(['Бі-біп! 🚗','Пасатік просить бензинчику ⛽','Пасатік ще всіх переживе 💪','Секрет: пасажирське місце для суперника 😏'][honks++%4]);
+$('tree').onclick=()=>toast(['З наступаючим! 🎄','Хай гаманець буде товстим 🎁','Дід Мороз теж веде бюджет 🎅'][honks++%3]);
 $('per').onchange=()=>{try{localStorage.per=$('per').value}catch(e){}draw()};
 $('name').onchange=()=>{if(ready){mine.name=$('name').value.trim();save()}};
 $('goal').onchange=()=>{if(ready){mine.goal=Math.max(0,+$('goal').value||0);save()}};

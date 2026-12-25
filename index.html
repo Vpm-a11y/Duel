@@ -27,22 +27,21 @@ nav button{flex:1;border:0;font-size:12px;padding:8px 0;color:var(--mute)}nav bu
 #toast{position:fixed;left:14px;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:12px;padding:12px;text-align:center;font-weight:700}#toast:empty{display:none}
 </style></head><body><main>
 <p id="msg">Завантаження…</p>
-<div id="home"></div>
 <div id="add" hidden><div class="c"><div class="chips" style="grid-template-columns:1fr 1fr"><button data-s="-1">Витрата</button><button data-s="1">Дохід</button></div>
 <input id="sum" type="number" inputmode="decimal" placeholder="0 ₴" aria-label="Сума"><div class="chips" id="cats"></div><input id="date" type="date" aria-label="Дата"><button id="save">Зберегти</button></div></div>
-<div id="stats" hidden><select id="per" aria-label="Період"><option value="1">Сьогодні</option><option value="7">7 днів</option><option value="m" selected>Цей місяць</option><option value="a">Увесь час</option></select><div id="sbody"></div></div>
+<div id="home" hidden><select id="per" aria-label="Період"><option value="1">Сьогодні</option><option value="7">7 днів</option><option value="m" selected>Цей місяць</option><option value="a">Увесь час</option></select><div id="sbody"></div></div>
 <div id="cal" hidden></div>
 <div id="me" hidden><div class="c"><h2>Мій профіль</h2><div class="row"><div id="pava"></div><label class="gr">Аватарка<input id="file" type="file" accept="image/*"></label></div>
 <label>Ім’я<input id="name" maxlength="20"></label><label>Ціль доходу на місяць, ₴<input id="goal" type="number" inputmode="numeric"></label><button id="share" style="width:100%">Скопіювати посилання для друга</button></div></div>
 </main><div id="toast" role="status"></div>
-<nav><button data-t="home">🏠<br>Головна</button><button data-t="stats">📊<br>Статистика</button><button data-t="add">➕<br>Внести</button><button data-t="cal">📅<br>Календар</button><button data-t="me">👤<br>Профіль</button></nav>
+<nav><button data-t="home">🏠<br>Головна</button><button data-t="add">➕<br>Внести</button><button data-t="cal">📅<br>Календар</button><button data-t="me">👤<br>Профіль</button></nav>
 <script>
 const $=i=>document.getElementById(i),iso=x=>x.toLocaleDateString('sv'),day=(n=0)=>{const x=new Date();x.setDate(x.getDate()-n);return iso(x)};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),money=n=>Math.round(n).toLocaleString('uk')+' ₴';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),money=n=>(Math.round(n)||0).toLocaleString('uk')+' ₴';
 const R=[[0,'🤡','Ультра попуск'],[5000,'🐜','Попуск'],[15000,'🐣','Мікро попуск'],[30000,'🗿','Чєловєк'],[70000,'🧸','Моя бузя'],[150000,'🦄','Умнічка']];
 const C={'-1':['Пасатік (бензин)','Пасатік','Хондаділда (бензин)','Хондаділда','Вкусняшкі','Їда','Транспорт','Связь','Здаловля','Длугоє..','Підарунки'],1:['Зарплата','Підробіток','Подарунок','Інший дохід']};
 let ref,me='',ready=false,all=[],mine={name:'',goal:20000,ava:'',r:[]},sign=-1,cat='Пасатік (бензин)',sel=day(),month=new Date(),queue=Promise.resolve(),timer;
-const clean=d=>({name:d.name&&d.name!=='Гравець'?String(d.name):'',goal:Number(d.goal)||0,ava:/^data:image\/jpeg;base64,[\w+\/=]+$/.test(d.ava)?d.ava:'',r:Array.isArray(d.r)?d.r.map(x=>({d:String(x.d),c:String(x.c),v:Number(x.v)||0})):[]});
+const clean=d=>({name:d.name&&d.name!=='Гравець'?String(d.name):'',goal:Number(d.goal)||0,ava:/^data:image\/jpeg;base64,[\w+\/=]+$/.test(d.ava)?d.ava:'',r:Array.isArray(d.r)?d.r.map(x=>({d:String(x.d),c:String(x.c),v:Number(x.v)||0,t:/^\d\d:\d\d$/.test(x.t)?x.t:''})):[]});
 const sum=a=>a.reduce((s,x)=>s+x.v,0),inc=a=>sum(a.filter(x=>x.v>0)),exp=a=>-sum(a.filter(x=>x.v<0));
 const level=n=>R.filter(k=>n>=k[0]).length-1;
 function users(){const list=all.filter(u=>u.id!==me).concat({...mine,id:me}).sort((a,b)=>a.id.localeCompare(b.id));
@@ -50,26 +49,34 @@ list.forEach((u,i)=>u.label=u.name||'Раб системи '+(i+1));return list.
 const ava=u=>u.ava?'<img class="ava" alt="" src="'+u.ava+'">':'<div class="ava">'+R[level(inc(u.r))][1]+'</div>';
 const per=x=>{const p=$('per').value;return p==='a'||(p==='m'?x.d.slice(0,7)===day().slice(0,7):p==='1'?x.d===day():x.d>=day(6)&&x.d<=day())};
 const bar=p=>'<div class="bar"><i style="width:'+Math.max(0,Math.min(100,p||0))+'%"></i></div>';
-const who=u=>'<div class="row">'+ava(u)+'<div class="gr"><h2 style="margin:0">'+esc(u.label)+'</h2><p>'+R[level(inc(u.r))][1]+' '+R[level(inc(u.r))][2]+'</p></div></div>';
-function home(){const us=users(),m=u=>u.r.filter(x=>x.d.slice(0,7)===day().slice(0,7)),best=Math.max(...us.map(u=>sum(m(u))));
-return us.map(u=>{const t=inc(u.r),n=R[level(t)+1],k=m(u);return '<div class="c">'+who(u)+'<p>Залишок за місяць'+(us.length>1&&best>0&&sum(k)===best?' · 👑 лідер':'')+'</p><b class="n">'+money(sum(k))+'</b><p>Ціль: '+money(inc(k))+' / '+money(u.goal)+'</p>'+bar(inc(k)/u.goal*100)+'<p>'+(n?'До «'+n[2]+'» ще '+money(n[0]-t):'Максимальний ранг')+'</p></div>'}).join('')+(us.length<2?'<p>Суперник з’явиться після свого першого запису.</p>':'')}
-function stats(){return users().map(u=>{const r=u.r.filter(per),o=exp(r),by={};r.filter(x=>x.v<0).forEach(x=>by[x.c]=(by[x.c]||0)-x.v);
-return '<div class="c">'+who(u)+'<p>Дохід <b class="pos">'+money(inc(r))+'</b></p><p>Витрати <b class="neg">'+money(o)+'</b></p><p>Залишок <b>'+money(sum(r))+'</b></p>'+Object.keys(by).sort((a,b)=>by[b]-by[a]).map(k=>'<p>'+esc(k)+': '+money(by[k])+'</p>'+bar(by[k]/o*100)).join('')+'</div>'}).join('')}
+const who=u=>'<div class="row" data-u="'+esc(u.id)+'">'+ava(u)+'<div class="gr"><h2 style="margin:0">'+esc(u.label)+'</h2><p>'+R[level(inc(u.r))][1]+' '+R[level(inc(u.r))][2]+'</p></div></div>';
+const dm=d=>d.split('-').reverse().join('.');
+const entry=(u,x,i,del)=>'<div class="row" style="margin:6px 0"><div class="gr">'+esc(x.c)+'<p style="font-size:11px">'+esc(u.label)+(x.t?' · '+x.t:'')+'</p></div><b class="'+(x.v<0?'neg':'pos')+'">'+x.v+'</b>'+(del&&u.id===me?'<button data-x="'+i+'" aria-label="Видалити">✕</button>':'')+'</div>';
+let open='';
+function records(u){let h='',last='';[...u.r.filter(per)].reverse().sort((a,b)=>b.d.localeCompare(a.d)).forEach(x=>{if(x.d!==last){last=x.d;h+='<p style="margin-top:10px"><strong>'+dm(x.d)+'</strong></p>'}h+=entry(u,x,0,false)});return h||'<p>Записів за цей період немає.</p>'}
+function home(){const us=users(),best=Math.max(...us.map(u=>sum(u.r.filter(per))));
+return us.map(u=>{const r=u.r.filter(per),o=exp(r),by={};r.filter(x=>x.v<0).forEach(x=>by[x.c]=(by[x.c]||0)-x.v);
+const t=inc(u.r),n=R[level(t)+1],mon=inc(u.r.filter(x=>x.d.slice(0,7)===day().slice(0,7)));
+return '<div class="c">'+who(u)+'<p>Залишок'+(us.length>1&&best>0&&sum(r)===best?' · 👑 лідер':'')+'</p><b class="n">'+money(sum(r))+'</b><p>Дохід <b class="pos">'+money(inc(r))+'</b> · Витрати <b class="neg">'+money(o)+'</b></p>'
++Object.keys(by).sort((a,b)=>by[b]-by[a]).map(k=>'<p>'+esc(k)+': '+money(by[k])+'</p>'+bar(by[k]/o*100)).join('')
++'<p>Ціль місяця: '+money(mon)+' / '+money(u.goal)+'</p>'+bar(mon/u.goal*100)+'<p>'+(n?'До «'+n[2]+'» ще '+money(n[0]-t):'Максимальний ранг')+'</p>'
++'<button data-u="'+esc(u.id)+'" style="width:100%;margin-top:8px">'+(open===u.id?'Сховати записи ▴':'Записи по датах ▾')+'</button>'+(open===u.id?records(u):'')+'</div>'}).join('')+(us.length<2?'<p>Суперник з’явиться після свого першого запису.</p>':'')}
 function cal(){const y=month.getFullYear(),m=month.getMonth(),len=new Date(y,m+1,0).getDate(),skip=(new Date(y,m,1).getDay()+6)%7;
 let h='<div class="c"><div class="row"><button data-m="-1" aria-label="Попередній місяць">‹</button><h2 class="gr" style="text-align:center">'+month.toLocaleDateString('uk',{month:'long',year:'numeric'})+'</h2><button data-m="1" aria-label="Наступний місяць">›</button></div><div class="cal">'+['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].map(d=>'<p>'+d+'</p>').join('')+'<span></span>'.repeat(skip);
 for(let i=1;i<=len;i++){const d=iso(new Date(y,m,i)),r=mine.r.filter(x=>x.d===d),n=Math.round(sum(r));h+='<button data-d="'+d+'" class="'+(d===sel?'on':'')+'">'+i+(r.length?'<small class="'+(d===sel?'':n<0?'neg':'pos')+'">'+n+'</small>':'')+'</button>'}
 h+='</div></div><div class="c"><h2>'+sel.split('-').reverse().join('.')+'</h2>';
-users().forEach(u=>{h+='<p><strong>'+esc(u.label)+'</strong></p>';u.r.forEach((x,i)=>{if(x.d===sel)h+='<div class="row"><span class="gr">'+esc(x.c)+'</span><b class="'+(x.v<0?'neg':'pos')+'">'+x.v+'</b>'+(u.id===me?'<button data-x="'+i+'" aria-label="Видалити">✕</button>':'')+'</div>'})});
+users().forEach(u=>{h+='<p><strong>'+esc(u.label)+'</strong></p>';u.r.forEach((x,i)=>{if(x.d===sel)h+=entry(u,x,i,true)})});
 return h+'<button data-new="1" style="width:100%;margin-top:10px">Додати на цю дату</button></div>'}
-function draw(){$('home').innerHTML=home();$('sbody').innerHTML=stats();$('cal').innerHTML=cal();$('pava').innerHTML=ava(mine);
+function draw(){$('sbody').innerHTML=home();$('cal').innerHTML=cal();$('pava').innerHTML=ava(mine);
 for(const k of ['name','goal'])if(document.activeElement!==$(k))$(k).value=mine[k];$('name').placeholder=users()[0].label;
 $('cats').innerHTML=C[sign].map(c=>'<button data-c="'+c+'" class="'+(c===cat?'on':'')+'">'+c+'</button>').join('');
 document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===sign))}
-function tab(t){for(const i of ['home','stats','add','cal','me'])$(i).hidden=i!==t;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));scrollTo(0,0)}
+function tab(t){for(const i of ['home','add','cal','me'])$(i).hidden=i!==t;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));scrollTo(0,0)}
 function toast(t){$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2500)}
 let ver=0,pending=0,url='';
 function save(){ver++;pending++;draw();const body=JSON.stringify(mine);queue=queue.then(()=>fetch(url+'/p/'+me+'.json',{method:'PUT',body})).then(r=>{if(!r.ok)throw 0;$('msg').textContent=''}).catch(()=>$('msg').textContent='Не збереглося. Перевірте інтернет і правила бази.').finally(()=>pending--)}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-u]');if(!b)return;const k=b.dataset;
+if(k.u){open=open===k.u?'':k.u;draw()}
 if(k.t){if(k.t==='add')$('date').value=day();tab(k.t)}
 if(k.s){sign=+k.s;cat=C[sign][0];draw()}
 if(k.c){cat=k.c;draw()}
@@ -78,7 +85,7 @@ if(k.d){sel=k.d;draw()}
 if(k.new){$('date').value=sel;tab('add')}
 if(k.x&&ready){if(b.textContent==='✕'){b.textContent='Точно?';return}mine.r.splice(+k.x,1);save()}
 if(b.id==='save'){const v=parseFloat($('sum').value);if(!ready){toast('Ще немає зв’язку з базою');return}if(!(v>0)){$('sum').focus();return}
-const was=level(inc(mine.r));mine.r.push({d:$('date').value||day(),c:cat,v:sign*v});$('sum').value='';save();const now=level(inc(mine.r));
+const was=level(inc(mine.r));mine.r.push({d:$('date').value||day(),c:cat,v:sign*v,t:new Date().toTimeString().slice(0,5)});$('sum').value='';save();const now=level(inc(mine.r));
 toast(now>was?'Новий ранг: '+R[now][1]+' '+R[now][2]:'Збережено: '+(sign>0?'+':'−')+money(v))}});
 try{const p=localStorage.per;if(['1','7','m','a'].includes(p))$('per').value=p}catch(e){}
 $('per').onchange=()=>{try{localStorage.per=$('per').value}catch(e){}draw()};

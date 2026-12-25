@@ -29,13 +29,13 @@ nav button{flex:1;min-width:0;border:0;font-size:11px;padding:8px 0;color:var(--
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081713;--card:#10251f;--line:#24483b;--acc:#f2c14e}}
 .c{border-top:3px solid #c8423b}button.on,#save{background:var(--acc)}
 #lights{position:fixed;top:env(safe-area-inset-top,0px);left:0;width:100%;height:34px;pointer-events:none;z-index:3}
-#lights .b{animation:tw 2.4s ease-in-out infinite;cursor:pointer;pointer-events:auto}@keyframes tw{50%{opacity:.35}}
+#lights .b{animation:tw 7s ease-in-out infinite;cursor:pointer;pointer-events:auto}@keyframes tw{50%{opacity:.7}}
 #road{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom,0px));height:30px;background:linear-gradient(#eef6ff 0 4px,#3a3f47 4px);pointer-events:none;z-index:1}
-#road:after{content:"";position:absolute;left:0;right:0;top:18px;height:2px;background:repeating-linear-gradient(90deg,#f4d35e 0 18px,#0000 18px 36px);animation:lane 1s linear infinite}@keyframes lane{to{background-position:-36px 0}}
+#road:after{content:"";position:absolute;left:0;right:0;top:18px;height:2px;background:repeating-linear-gradient(90deg,#f4d35e 0 18px,#0000 18px 36px);animation:lane 3s linear infinite}@keyframes lane{to{background-position:-36px 0}}
 .snow{position:fixed;top:-20px;color:#fff;opacity:.6;pointer-events:none;animation:snow linear infinite;text-shadow:0 0 2px #6aa}
 @keyframes snow{to{transform:translate(30px,105vh)}}
 .egg{position:fixed;background:none;border:0;padding:0;bottom:calc(68px + env(safe-area-inset-bottom,0px));line-height:0;z-index:2}
-#tree{right:4px;bottom:calc(86px + env(safe-area-inset-bottom,0px))}#car{left:-100px;animation:drive 16s linear infinite}#dio{left:-60px;animation:ride 11s linear 5s infinite}
+#tree{right:4px;bottom:calc(86px + env(safe-area-inset-bottom,0px))}#car{left:-100px;animation:drive 22s linear infinite}#dio{left:-60px;animation:ride 15s linear 5s infinite}
 #car.turbo{animation-duration:2.5s}
 @keyframes drive{60%,100%{transform:translateX(calc(100vw + 120px))}}
 @keyframes ride{0%{transform:translateX(calc(100vw + 80px))}70%,100%{transform:translateX(0)}}
@@ -145,10 +145,10 @@ const egg={'Пасатік (бензин)':'Пасатік напоєний ⛽'
 const special=v===777?'Три сімки! Джекпот 🎰':new Date().getHours()<5?'Чого не спиш? 🦉':sign>0&&v>=5000?'Оце куш! Пасатік пишається 🤑':'';
 toast(now>was?'Новий ранг: '+R[now][1]+' '+R[now][2]:special?special:sign<0&&egg?egg:'Збережено: '+(sign>0?'+':'−')+money(v))}});
 try{const p=localStorage.per;if(['1','7','m','a'].includes(p))$('per').value=p}catch(e){}
-for(let i=0;i<22;i++){const f=document.createElement('span');f.className='snow';f.textContent='❄';f.setAttribute('aria-hidden','true');f.style.cssText='left:'+Math.random()*100+'vw;font-size:'+(8+Math.random()*9)+'px;animation-duration:'+(7+Math.random()*9)+'s;animation-delay:-'+Math.random()*12+'s';document.body.append(f)}
+for(let i=0;i<9;i++){const f=document.createElement('span');f.className='snow';f.textContent='❄';f.setAttribute('aria-hidden','true');f.style.cssText='left:'+Math.random()*100+'vw;font-size:'+(8+Math.random()*9)+'px;animation-duration:'+(12+Math.random()*10)+'s;animation-delay:-'+Math.random()*12+'s';document.body.append(f)}
 function lights(){const w=innerWidth,n=Math.ceil(w/84),c=['#ff4d43','#ffd35c','#3fdc86','#4fb4ff','#ff7ad9'];let h='';
 for(let i=0;i<n;i++){const x=i*84;h+='<path d="M'+x+' 2Q'+(x+42)+' 24 '+(x+84)+' 2" fill="none" stroke="#2c5a3f" stroke-width="2"/>';
-[.2,.5,.8].forEach((t,j)=>{const bx=x+84*t,by=2+44*t*(1-t),k=(i*3+j)%5;h+='<g class="b" style="animation-delay:-'+k*.5+'s"><circle cx="'+bx+'" cy="'+(by+10)+'" r="9" fill="'+c[k]+'" opacity=".22"/><rect x="'+(bx-2.5)+'" y="'+by+'" width="5" height="4" fill="#667"/><ellipse cx="'+bx+'" cy="'+(by+10)+'" rx="4.5" ry="6.5" fill="'+c[k]+'"/><circle cx="'+(bx-1.5)+'" cy="'+(by+8)+'" r="1.3" fill="#fff"/></g>'})}
+[.2,.5,.8].forEach((t,j)=>{const bx=x+84*t,by=2+44*t*(1-t),k=(i*3+j)%5;h+='<g class="b" style="animation-delay:-'+k*1.4+'s"><circle cx="'+bx+'" cy="'+(by+10)+'" r="9" fill="'+c[k]+'" opacity=".22"/><rect x="'+(bx-2.5)+'" y="'+by+'" width="5" height="4" fill="#667"/><ellipse cx="'+bx+'" cy="'+(by+10)+'" rx="4.5" ry="6.5" fill="'+c[k]+'"/><circle cx="'+(bx-1.5)+'" cy="'+(by+8)+'" r="1.3" fill="#fff"/></g>'})}
 $('lights').innerHTML=h}
 lights();addEventListener('resize',lights);
 const taps={},say=(k,list)=>toast(list[(taps[k]=(taps[k]||0)+1)%list.length]);
